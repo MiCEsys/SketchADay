@@ -8,51 +8,54 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>SKETCH/DAG</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body { background: #0c0c0c; color: #e0ddd6; font-family: 'Courier New', Courier, monospace; min-height: 100vh; overscroll-behavior: none; }
-  #app { max-width: 480px; margin: 0 auto; padding: 28px 20px 60px; min-height: 100vh; }
-  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-  .logo { font-size: 24px; font-weight: bold; letter-spacing: 3px; }
-  .logo-accent { color: #c8a45a; }
-  .counter { font-size: 9px; color: #444; letter-spacing: 2px; text-align: right; line-height: 1.8; margin-top: 4px; }
-  .date-line { font-size: 9px; color: #3a3a3a; letter-spacing: 2px; margin-bottom: 28px; border-bottom: 1px solid #1a1a1a; padding-bottom: 14px; }
-  .streak-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; padding: 10px 14px; background: #111; border-left: 2px solid #2a2a2a; }
-  .streak-num { font-size: 22px; font-weight: bold; color: #c8a45a; }
-  .streak-label { font-size: 9px; color: #555; letter-spacing: 2px; line-height: 1.6; }
-  .today-card { background: #141414; border: 1px solid #222; border-left: 3px solid #c8a45a; padding: 22px 18px 18px; margin-bottom: 28px; }
-  .today-label { font-size: 8px; letter-spacing: 4px; color: #c8a45a; margin-bottom: 14px; }
-  .today-number { font-size: 9px; color: #333; letter-spacing: 2px; margin-bottom: 6px; }
-  .today-prompt { font-size: 32px; font-weight: bold; line-height: 1.2; color: #f0ede6; margin-bottom: 22px; letter-spacing: 1px; }
-  .today-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn-done { background: #c8a45a; color: #0c0c0c; border: none; padding: 11px 22px; font-size: 11px; font-family: 'Courier New', Courier, monospace; font-weight: bold; letter-spacing: 2px; cursor: pointer; flex: 1; min-width: 100px; }
-  .btn-done:active { background: #b8943a; }
-  .btn-skip { background: transparent; color: #555; border: 1px solid #222; padding: 11px 16px; font-size: 11px; font-family: 'Courier New', Courier, monospace; letter-spacing: 2px; cursor: pointer; }
-  .done-badge { font-size: 11px; letter-spacing: 3px; color: #c8a45a; padding: 10px 0; }
-  .progress-section { margin-bottom: 28px; }
-  .section-label { font-size: 8px; letter-spacing: 4px; color: #3a3a3a; margin-bottom: 10px; }
-  .progress-track { width: 100%; height: 2px; background: #1a1a1a; margin-bottom: 6px; }
-  .progress-fill { height: 100%; background: #c8a45a; transition: width 0.5s ease; }
-  .progress-text { font-size: 9px; color: #333; letter-spacing: 2px; }
-  .add-section { margin-bottom: 24px; }
-  .btn-toggle { background: transparent; border: 1px solid #1e1e1e; color: #555; padding: 10px 16px; font-size: 10px; font-family: 'Courier New', Courier, monospace; letter-spacing: 2px; cursor: pointer; width: 100%; text-align: left; margin-bottom: 10px; }
-  .add-row { display: flex; gap: 8px; }
-  .add-input { flex: 1; background: #111; border: none; border-bottom: 1px solid #c8a45a; color: #e0ddd6; padding: 12px 10px; font-size: 14px; font-family: 'Courier New', Courier, monospace; outline: none; }
-  .add-input::placeholder { color: #333; }
-  .btn-add { background: #c8a45a; color: #0c0c0c; border: none; padding: 12px 18px; font-size: 12px; font-family: 'Courier New', Courier, monospace; font-weight: bold; cursor: pointer; }
-  .tabs { display: flex; gap: 2px; margin-bottom: 16px; }
-  .tab { flex: 1; padding: 8px; background: #111; border: none; color: #444; font-size: 9px; font-family: 'Courier New', Courier, monospace; letter-spacing: 2px; cursor: pointer; border-bottom: 1px solid #1a1a1a; }
-  .tab.active { color: #c8a45a; border-bottom: 1px solid #c8a45a; background: #141414; }
-  .queue-list { display: flex; flex-direction: column; gap: 2px; }
-  .queue-item { display: flex; align-items: center; gap: 12px; padding: 10px; background: #0f0f0f; border-left: 1px solid #181818; }
-  .q-num { font-size: 8px; color: #2a2a2a; letter-spacing: 1px; min-width: 22px; }
-  .q-text { flex: 1; font-size: 13px; color: #666; line-height: 1.5; }
-  .q-remove { background: transparent; border: none; color: #2a2a2a; font-size: 18px; cursor: pointer; padding: 4px 6px; font-family: 'Courier New', Courier, monospace; line-height: 1; }
-  .q-remove:active { color: #666; }
-  .empty-queue { font-size: 11px; color: #2a2a2a; font-style: italic; padding: 12px 0; }
-  .done-list { display: flex; flex-direction: column; gap: 2px; }
-  .done-item { padding: 8px 10px; background: #0a0a0a; font-size: 12px; color: #2a2a2a; text-decoration: line-through; border-left: 1px solid #141414; }
-  .footer { text-align: center; padding-top: 20px; border-top: 1px solid #141414; }
-  .btn-reset { background: transparent; border: none; color: #222; font-size: 8px; letter-spacing: 2px; font-family: 'Courier New', Courier, monospace; cursor: pointer; padding: 8px; }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:#0c0c0c;color:#e0ddd6;font-family:'Courier New',Courier,monospace;min-height:100vh;overscroll-behavior:none}
+  #app{max-width:480px;margin:0 auto;padding:28px 20px 60px;min-height:100vh}
+  .header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+  .logo{font-size:24px;font-weight:bold;letter-spacing:3px}
+  .logo-accent{color:#c8a45a}
+  .counter{font-size:9px;color:#444;letter-spacing:2px;text-align:right;line-height:1.8;margin-top:4px}
+  .date-line{font-size:9px;color:#3a3a3a;letter-spacing:2px;margin-bottom:28px;border-bottom:1px solid #1a1a1a;padding-bottom:14px}
+  .streak-bar{display:flex;align-items:center;gap:8px;margin-bottom:24px;padding:10px 14px;background:#111;border-left:2px solid #2a2a2a}
+  .streak-num{font-size:22px;font-weight:bold;color:#c8a45a}
+  .streak-label{font-size:9px;color:#555;letter-spacing:2px;line-height:1.6}
+  .notif-btn{background:transparent;border:1px solid #1e1e1e;color:#555;padding:8px 14px;font-size:9px;font-family:'Courier New',Courier,monospace;letter-spacing:2px;cursor:pointer;margin-bottom:20px;width:100%;text-align:left}
+  .notif-btn.enabled{border-color:#c8a45a;color:#c8a45a}
+  .notif-btn.denied{border-color:#444;color:#333}
+  .today-card{background:#141414;border:1px solid #222;border-left:3px solid #c8a45a;padding:22px 18px 18px;margin-bottom:28px}
+  .today-label{font-size:8px;letter-spacing:4px;color:#c8a45a;margin-bottom:14px}
+  .today-number{font-size:9px;color:#333;letter-spacing:2px;margin-bottom:6px}
+  .today-prompt{font-size:32px;font-weight:bold;line-height:1.2;color:#f0ede6;margin-bottom:22px;letter-spacing:1px}
+  .today-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn-done{background:#c8a45a;color:#0c0c0c;border:none;padding:11px 22px;font-size:11px;font-family:'Courier New',Courier,monospace;font-weight:bold;letter-spacing:2px;cursor:pointer;flex:1;min-width:100px}
+  .btn-done:active{background:#b8943a}
+  .btn-skip{background:transparent;color:#555;border:1px solid #222;padding:11px 16px;font-size:11px;font-family:'Courier New',Courier,monospace;letter-spacing:2px;cursor:pointer}
+  .done-badge{font-size:11px;letter-spacing:3px;color:#c8a45a;padding:10px 0}
+  .progress-section{margin-bottom:28px}
+  .section-label{font-size:8px;letter-spacing:4px;color:#3a3a3a;margin-bottom:10px}
+  .progress-track{width:100%;height:2px;background:#1a1a1a;margin-bottom:6px}
+  .progress-fill{height:100%;background:#c8a45a;transition:width 0.5s ease}
+  .progress-text{font-size:9px;color:#333;letter-spacing:2px}
+  .add-section{margin-bottom:24px}
+  .btn-toggle{background:transparent;border:1px solid #1e1e1e;color:#555;padding:10px 16px;font-size:10px;font-family:'Courier New',Courier,monospace;letter-spacing:2px;cursor:pointer;width:100%;text-align:left;margin-bottom:10px}
+  .add-row{display:flex;gap:8px}
+  .add-input{flex:1;background:#111;border:none;border-bottom:1px solid #c8a45a;color:#e0ddd6;padding:12px 10px;font-size:14px;font-family:'Courier New',Courier,monospace;outline:none}
+  .add-input::placeholder{color:#333}
+  .btn-add{background:#c8a45a;color:#0c0c0c;border:none;padding:12px 18px;font-size:12px;font-family:'Courier New',Courier,monospace;font-weight:bold;cursor:pointer}
+  .tabs{display:flex;gap:2px;margin-bottom:16px}
+  .tab{flex:1;padding:8px;background:#111;border:none;color:#444;font-size:9px;font-family:'Courier New',Courier,monospace;letter-spacing:2px;cursor:pointer;border-bottom:1px solid #1a1a1a}
+  .tab.active{color:#c8a45a;border-bottom:1px solid #c8a45a;background:#141414}
+  .queue-list{display:flex;flex-direction:column;gap:2px}
+  .queue-item{display:flex;align-items:center;gap:12px;padding:10px;background:#0f0f0f;border-left:1px solid #181818}
+  .q-num{font-size:8px;color:#2a2a2a;letter-spacing:1px;min-width:22px}
+  .q-text{flex:1;font-size:13px;color:#666;line-height:1.5}
+  .q-remove{background:transparent;border:none;color:#2a2a2a;font-size:18px;cursor:pointer;padding:4px 6px;font-family:'Courier New',Courier,monospace;line-height:1}
+  .q-remove:active{color:#666}
+  .empty-queue{font-size:11px;color:#2a2a2a;font-style:italic;padding:12px 0}
+  .done-list{display:flex;flex-direction:column;gap:2px}
+  .done-item{padding:8px 10px;background:#0a0a0a;font-size:12px;color:#2a2a2a;text-decoration:line-through;border-left:1px solid #141414}
+  .footer{text-align:center;padding-top:20px;border-top:1px solid #141414}
+  .btn-reset{background:transparent;border:none;color:#222;font-size:8px;letter-spacing:2px;font-family:'Courier New',Courier,monospace;cursor:pointer;padding:8px}
 </style>
 </head>
 <body>
@@ -68,6 +71,9 @@
     <div style="flex:1"></div>
     <div style="font-size:9px;color:#2a2a2a;letter-spacing:2px;text-align:right;" id="total-done-display"></div>
   </div>
+
+  <button class="notif-btn" id="notif-btn" onclick="setupNotifications()">🔔 AKTIVERA DAGLIGA NOTISER</button>
+
   <div class="today-card">
     <div class="today-label">SKETCHA IDAG</div>
     <div class="today-number" id="today-number"></div>
@@ -102,6 +108,7 @@
     <button class="btn-reset" onclick="confirmReset()">↺ ÅTERSTÄLL ALLT</button>
   </div>
 </div>
+
 <script>
 const ALL_PROMPTS = [
   "Brödrost","Stekpanna","Vattenkokare","Kaffemaskin","Mixer",
@@ -126,72 +133,83 @@ const ALL_PROMPTS = [
   "Luftfuktare","Nattlampa","Väckarklocka","Cykel","Elsparkcykel"
 ];
 
-let state = { queue:[], done:[], today:null, todayDate:null, todayDone:false, streak:0, lastDoneDate:null, skippedToday:false };
+const BASE = '/SketchADay/';
+let swReg = null;
+let state = {queue:[],done:[],today:null,todayDate:null,todayDone:false,streak:0,lastDoneDate:null,skippedToday:false};
 
-function todayStr() { return new Date().toISOString().split('T')[0]; }
-function saveState() { localStorage.setItem('sketchdag_v3', JSON.stringify(state)); }
+function todayStr(){return new Date().toISOString().split('T')[0];}
+function saveState(){localStorage.setItem('sketchdag_v3',JSON.stringify(state)); cachePromptForSW();}
 
-function loadState() {
-  const raw = localStorage.getItem('sketchdag_v3');
-  if (raw) { try { state = JSON.parse(raw); } catch(e) {} } 
-  else { state.queue = shuffle([...ALL_PROMPTS]); pickToday(); saveState(); return; }
-  if (state.todayDate !== todayStr()) { state.todayDone=false; state.skippedToday=false; pickToday(); saveState(); }
+async function cachePromptForSW(){
+  if (!state.today) return;
+  try {
+    const cache = await caches.open('sketchdag-v1');
+    await cache.put('today-prompt', new Response(state.today));
+  } catch(e){}
 }
 
-function shuffle(arr) {
-  for (let i=arr.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+function loadState(){
+  const raw = localStorage.getItem('sketchdag_v3');
+  if(raw){try{state=JSON.parse(raw);}catch(e){}}
+  else{state.queue=shuffle([...ALL_PROMPTS]);pickToday();saveState();return;}
+  if(state.todayDate!==todayStr()){state.todayDone=false;state.skippedToday=false;pickToday();saveState();}
+  else{cachePromptForSW();}
+}
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
   return arr;
 }
 
-function pickToday() {
-  if (!state.queue.length) { state.today=null; state.todayDate=todayStr(); return; }
+function pickToday(){
+  if(!state.queue.length){state.today=null;state.todayDate=todayStr();return;}
   const idx=Math.floor(Math.random()*state.queue.length);
-  state.today=state.queue[idx]; state.queue.splice(idx,1);
-  state.todayDate=todayStr(); state.todayDone=false;
+  state.today=state.queue[idx];state.queue.splice(idx,1);
+  state.todayDate=todayStr();state.todayDone=false;
 }
 
-function markDone() {
-  if (!state.today||state.todayDone) return;
+function markDone(){
+  if(!state.today||state.todayDone)return;
   state.done.unshift({prompt:state.today,date:todayStr()});
   state.todayDone=true;
-  const y=new Date(); y.setDate(y.getDate()-1);
+  const y=new Date();y.setDate(y.getDate()-1);
   const yStr=y.toISOString().split('T')[0];
   state.streak=(state.lastDoneDate===yStr||state.lastDoneDate===todayStr())?(state.streak||0)+1:1;
   state.lastDoneDate=todayStr();
-  saveState(); render();
+  saveState();render();
 }
 
-function skipToday() {
-  if (!state.today||state.todayDone||state.skippedToday||!state.queue.length) return;
-  state.queue.push(state.today); state.skippedToday=true; pickToday(); saveState(); render();
+function skipToday(){
+  if(!state.today||state.todayDone||state.skippedToday||!state.queue.length)return;
+  state.queue.push(state.today);state.skippedToday=true;pickToday();saveState();render();
 }
 
-function addPrompt() {
+function addPrompt(){
   const input=document.getElementById('add-input');
-  const val=input.value.trim(); if (!val) return;
-  state.queue.push(val); input.value=''; toggleAdd(true); saveState(); render();
+  const val=input.value.trim();if(!val)return;
+  state.queue.push(val);input.value='';toggleAdd(true);saveState();render();
 }
 
 let addOpen=false;
-function toggleAdd(forceClose) {
+function toggleAdd(forceClose){
   addOpen=forceClose?false:!addOpen;
   document.getElementById('add-row').style.display=addOpen?'flex':'none';
   document.getElementById('add-toggle').textContent=addOpen?'− AVBRYT':'+ LÄGG TILL EGET OBJEKT';
-  if (addOpen) document.getElementById('add-input').focus();
+  if(addOpen)document.getElementById('add-input').focus();
 }
 
-function removeFromQueue(idx) { state.queue.splice(idx,1); saveState(); render(); }
+function removeFromQueue(idx){state.queue.splice(idx,1);saveState();render();}
 
-function confirmReset() {
-  if (confirm('Återställ alla uppgifter? All progress nollställs.')) {
+function confirmReset(){
+  if(confirm('Återställ alla uppgifter? All progress nollställs.')){
     localStorage.removeItem('sketchdag_v3');
     state={queue:[],done:[],today:null,todayDate:null,todayDone:false,streak:0,lastDoneDate:null,skippedToday:false};
-    state.queue=shuffle([...ALL_PROMPTS]); pickToday(); saveState(); render();
+    state.queue=shuffle([...ALL_PROMPTS]);pickToday();saveState();render();
   }
 }
 
 let currentTab='queue';
-function switchTab(tab) {
+function switchTab(tab){
   currentTab=tab;
   document.getElementById('panel-queue').style.display=tab==='queue'?'':'none';
   document.getElementById('panel-done').style.display=tab==='done'?'':'none';
@@ -199,7 +217,47 @@ function switchTab(tab) {
   document.getElementById('tab-done').className='tab'+(tab==='done'?' active':'');
 }
 
-function render() {
+async function setupNotifications(){
+  const btn = document.getElementById('notif-btn');
+  if(!('serviceWorker' in navigator)||!('Notification' in window)){
+    btn.textContent='🔕 NOTISER EJ TILLGÄNGLIGA I DIN WEBBLÄSARE';
+    btn.className='notif-btn denied'; return;
+  }
+  const perm = await Notification.requestPermission();
+  if(perm==='granted'){
+    await registerSync();
+    btn.textContent='✓ DAGLIGA NOTISER AKTIVERADE';
+    btn.className='notif-btn enabled';
+  } else {
+    btn.textContent='🔕 NOTISER BLOCKERADE – AKTIVERA I INSTÄLLNINGAR';
+    btn.className='notif-btn denied';
+  }
+}
+
+async function registerSync(){
+  if(!swReg)return;
+  try {
+    if('periodicSync' in swReg){
+      const status = await navigator.permissions.query({name:'periodic-background-sync'});
+      if(status.state==='granted'){
+        await swReg.periodicSync.register('daily-sketch',{minInterval: 24*60*60*1000});
+      }
+    }
+  } catch(e){console.log('Periodic sync not available:',e);}
+}
+
+function updateNotifBtn(){
+  const btn=document.getElementById('notif-btn');
+  if(Notification.permission==='granted'){
+    btn.textContent='✓ DAGLIGA NOTISER AKTIVERADE';
+    btn.className='notif-btn enabled';
+  } else if(Notification.permission==='denied'){
+    btn.textContent='🔕 NOTISER BLOCKERADE – AKTIVERA I INSTÄLLNINGAR';
+    btn.className='notif-btn denied';
+  }
+}
+
+function render(){
   const t=new Date();
   const days=['SÖNDAG','MÅNDAG','TISDAG','ONSDAG','TORSDAG','FREDAG','LÖRDAG'];
   const months=['JAN','FEB','MAR','APR','MAJ','JUN','JUL','AUG','SEP','OKT','NOV','DEC'];
@@ -210,16 +268,16 @@ function render() {
   document.getElementById('streak-num').textContent=state.streak||0;
   document.getElementById('total-done-display').textContent=`${totalDone} TOTALT\nSLUTFÖRDA`;
 
-  if (state.today) {
+  if(state.today){
     const qNum=totalAll-state.queue.length;
     document.getElementById('today-number').textContent=`DAG ${String(qNum).padStart(3,'0')} AV ${totalAll}`;
     document.getElementById('today-prompt').textContent=state.today;
     const actions=document.getElementById('today-actions');
-    if (state.todayDone) {
+    if(state.todayDone){
       actions.innerHTML=`<div class="done-badge">✓ SKETCHAD IDAG</div>`;
     } else {
       let btns=`<button class="btn-done" onclick="markDone()">✓ KLAR</button>`;
-      if (!state.skippedToday&&state.queue.length>0) btns+=`<button class="btn-skip" onclick="skipToday()">↻ BYTA</button>`;
+      if(!state.skippedToday&&state.queue.length>0)btns+=`<button class="btn-skip" onclick="skipToday()">↻ BYTA</button>`;
       actions.innerHTML=btns;
     }
   } else {
@@ -245,7 +303,21 @@ function render() {
 }
 
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-loadState(); render();
+
+// Init
+async function init(){
+  loadState();
+  render();
+  updateNotifBtn();
+  if('serviceWorker' in navigator){
+    try{
+      swReg = await navigator.serviceWorker.register(BASE+'sw.js',{scope:BASE});
+      if(Notification.permission==='granted') registerSync();
+    } catch(e){console.log('SW registration failed:',e);}
+  }
+}
+
+init();
 </script>
 </body>
 </html>
